@@ -10,8 +10,14 @@ import SoundFxGamePage from './pages/SoundFxGamePage'
 import type { PageName } from './pages/types'
 
 function getCurrentPage(): PageName {
-  const page = window.location.hash.replace(/^#\/?/, '').split('/')[0]
+  const legacyPage = window.location.hash.replace(/^#\/?/, '').split('/')[0]
+  const pathPage = window.location.pathname.replace(/^\/+|\/+$/g, '')
+  const page = legacyPage || pathPage
   return page === 'release' || page === 'sound-fx-game' || page === 'contact' ? page : 'home'
+}
+
+function getPagePath(page: PageName): string {
+  return page === 'home' ? '/' : `/${page}`
 }
 
 export default function App() {
@@ -22,11 +28,16 @@ export default function App() {
   useEffect(() => {
     const updatePage = () => setCurrentPage(getCurrentPage())
     const finishLoading = () => setIsLoading(false)
-    window.addEventListener('hashchange', updatePage)
+    const legacyPage = window.location.hash.replace(/^#\/?/, '').split('/')[0]
+    if (legacyPage) {
+      const page = getCurrentPage()
+      window.history.replaceState(null, '', getPagePath(page))
+    }
+    window.addEventListener('popstate', updatePage)
     if (document.readyState === 'complete') finishLoading()
     else window.addEventListener('load', finishLoading, { once: true })
     return () => {
-      window.removeEventListener('hashchange', updatePage)
+      window.removeEventListener('popstate', updatePage)
       window.removeEventListener('load', finishLoading)
     }
   }, [])

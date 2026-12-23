@@ -14,7 +14,7 @@ const links: { id: PageName; label: string }[] = [
 export default function Header({ currentPage }: HeaderProps) {
   return (
     <header className="site-header">
-      <a className="site-brand" href="#/home" aria-label="Lussixuss — Home">
+      <a className="site-brand" href="/" aria-label="Lussixuss — Home">
         <img src="/wallpaper/logo.jpg" alt="" />
         <span>Lussixuss</span>
       </a>
@@ -23,7 +23,7 @@ export default function Header({ currentPage }: HeaderProps) {
           <a
             key={link.id}
             className={currentPage === link.id ? 'nav-link active' : 'nav-link'}
-            href={`#/${link.id}`}
+            href={link.id === 'home' ? '/' : `/${link.id}`}
             aria-current={currentPage === link.id ? 'page' : undefined}
           >
             {link.label}
