@@ -8,6 +8,7 @@ const links: { id: PageName; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'release', label: 'Releases' },
   { id: 'sound-fx-game', label: 'Sound FX Game' },
+  { id: 'commission', label: 'Commission' },
   { id: 'contact', label: 'Contact' },
 ]
 

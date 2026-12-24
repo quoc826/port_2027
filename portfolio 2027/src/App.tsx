@@ -5,6 +5,7 @@ import LoadingBar from './components/LoadingBar'
 import MusicPlatforms from './components/MusicPlatforms'
 import PixelCats from './components/PixelCats'
 import ContactPage from './pages/ContactPage'
+import CommissionPage from './pages/CommissionPage'
 import ReleasePage from './pages/ReleasePage'
 import SoundFxGamePage from './pages/SoundFxGamePage'
 import type { PageName } from './pages/types'
@@ -12,7 +13,7 @@ import type { PageName } from './pages/types'
 function getPageFromPath(pathname: string): PageName | null {
   const page = pathname.replace(/^\/+|\/+$/g, '')
   if (!page || page === 'home') return 'home'
-  return page === 'release' || page === 'sound-fx-game' || page === 'contact' ? page : null
+  return page === 'release' || page === 'sound-fx-game' || page === 'contact' || page === 'commission' ? page : null
 }
 
 function getCurrentPage(): PageName {
@@ -74,18 +75,20 @@ export default function App() {
   }, [])
 
   return (
-    <div className="video-layout">
+    <div className={currentPage === 'commission' ? 'video-layout commission-view' : 'video-layout'}>
       <video
         className="wall-video"
         src={isMobileViewport ? '/optimized-media/wall-mobile.mp4' : '/optimized-media/wall.mp4'}
         autoPlay muted loop playsInline preload="auto" poster="/wallpaper/wall-poster.jpg"
       />
+      {currentPage === 'commission' && <div className="commission-backdrop" aria-hidden="true" />}
       <Header currentPage={currentPage} />
       <main className="video-space">
         {currentPage === 'home' && <MusicPlatforms />}
         {currentPage === 'release' && <ReleasePage />}
         {currentPage === 'sound-fx-game' && <SoundFxGamePage />}
         {currentPage === 'contact' && <ContactPage />}
+        {currentPage === 'commission' && <CommissionPage />}
       </main>
       <PixelCats />
       <Footer />

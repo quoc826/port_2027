@@ -1,13 +1,14 @@
-﻿import { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { animate, stagger } from 'animejs'
 
-type PlatformName = 'Spotify' | 'Apple Music' | 'SoundCloud' | 'YouTube Music'
+type PlatformName = 'Spotify' | 'Apple Music' | 'SoundCloud' | 'YouTube Music' | 'Commission'
 
 const musicProfiles: { name: PlatformName; url: string }[] = [
   { name: 'Spotify', url: 'https://open.spotify.com/artist/3tF1oOHGJrAnPkHSYK3J1w' },
   { name: 'Apple Music', url: 'https://music.apple.com/us/artist/lussixuss/1788668585' },
   { name: 'SoundCloud', url: 'https://soundcloud.com/lussixuss' },
   { name: 'YouTube Music', url: 'https://music.youtube.com/channel/UCL36L9scTboPHxUBaRrS2pg' },
+  { name: 'Commission', url: '/commission' },
 ]
 
 function PlatformIcon({ platform }: { platform: PlatformName }) {
@@ -20,7 +21,10 @@ function PlatformIcon({ platform }: { platform: PlatformName }) {
   if (platform === 'SoundCloud') {
     return <svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 14.1c0-.5.4-.9.9-.9s.9.4.9.9v4.2c0 .5-.4.9-.9.9s-.9-.4-.9-.9v-4.2Zm2.5-1.6c0-.5.4-.9.9-.9s.9.4.9.9v5.8c0 .5-.4.9-.9.9s-.9-.4-.9-.9v-5.8ZM7 10.8c0-.5.4-.9.9-.9s.9.4.9.9v7.5c0 .5-.4.9-.9.9s-.9-.4-.9-.9v-7.5Zm2.5 1.4a6.1 6.1 0 0 1 11.9 1.9 3.4 3.4 0 0 1-.6 6.7H9.5v-8.6Z"/></svg>
   }
-  return <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m10 8 6 4-6 4V8Z" fill="#1a1a1a"/></svg>
+  if (platform === 'YouTube Music') {
+    return <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m10 8 6 4-6 4V8Z" fill="#1a1a1a"/></svg>
+  }
+  return <svg viewBox="0 0 24 24"><path d="M3.5 6.5h17v11h-17z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/><path d="m4.5 7.5 7.5 6 7.5-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
 }
 
 type PlatformPalette = {
@@ -32,6 +36,7 @@ const platformPalettes: Record<PlatformName, PlatformPalette> = {
   'Apple Music': { background: 'rgba(255, 107, 128, .28)' },
   SoundCloud: { background: 'rgba(255, 118, 41, .28)' },
   'YouTube Music': { background: 'rgba(255, 51, 75, .26)' },
+  Commission: { background: 'rgba(240, 120, 158, .34)' },
 }
 
 const hoverAnimations = new WeakMap<HTMLElement, ReturnType<typeof animate>>()
@@ -51,7 +56,7 @@ function animateCard(card: HTMLAnchorElement, isHovering: boolean) {
 
   playHoverAnimation(card, {
     scale: isHovering ? 1.035 : 1,
-    backgroundColor: isHovering ? 'rgba(255, 255, 255, .96)' : palette.background,
+    ...(platformName === 'Commission' ? {} : { backgroundColor: isHovering ? 'rgba(255, 255, 255, .96)' : palette.background }),
     borderColor: '#111',
     duration,
     ease: isHovering ? 'out(3)' : 'out(2)',
@@ -103,19 +108,21 @@ export default function MusicPlatforms() {
     <nav className="platform-panel" aria-label="Listen to Lussixuss" ref={panelRef}>
       {musicProfiles.map((profile) => (
         <a
-          className="platform-card"
+          className={profile.name === 'Commission' ? 'platform-card commission-card' : 'platform-card'}
           href={profile.url}
-          target="_blank"
-          rel="noreferrer"
+          target={profile.name === 'Commission' ? undefined : '_blank'}
+          rel={profile.name === 'Commission' ? undefined : 'noreferrer'}
           key={profile.name}
           onMouseEnter={(event) => animateCard(event.currentTarget, true)}
           onMouseLeave={(event) => animateCard(event.currentTarget, false)}
         >
           <span className={`platform-icon icon-${profile.name.toLowerCase().replaceAll(' ', '-')}`} aria-hidden="true">
-            <PlatformIcon platform={profile.name} />
+            {profile.name === 'Commission'
+              ? <img className="commission-logo" src="/wallpaper/logo.jpg" alt="" />
+              : <PlatformIcon platform={profile.name} />}
           </span>
           <span className="platform-name">{profile.name}</span>
-          <span className="platform-arrow" aria-hidden="true">↗</span>
+          <span className="platform-arrow" aria-hidden="true">?</span>
         </a>
       ))}
     </nav>

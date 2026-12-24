@@ -37,6 +37,7 @@ html, body, #root {
   object-position: center;
 }
 .video-space { position: absolute; z-index: 0; inset: 0; }
+.commission-backdrop { position: absolute; z-index: -1; inset: 0; background: rgba(0, 0, 0, .68); pointer-events: none; }
 
 .platform-panel {
   position: absolute;
@@ -68,8 +69,17 @@ html, body, #root {
 .platform-card:nth-child(2) { background: rgba(255, 107, 128, .28); }
 .platform-card:nth-child(3) { background: rgba(255, 118, 41, .28); }
 .platform-card:nth-child(4) { background: rgba(255, 51, 75, .26); }
+.commission-card {
+  background: linear-gradient(110deg, #8b5cf6, #4f7cff, #ec65c5, #7357ec, #4ca8ff, #e86bb8, #a855f7, #8b5cf6);
+  background-size: 350% 100%;
+  animation: commission-rainbow 7s linear infinite;
+}
+@keyframes commission-rainbow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 .platform-icon { width: 25px; height: 25px; display: block; transform-origin: center; }
 .platform-icon svg { display: block; width: 100%; height: 100%; }
+.commission-card { grid-template-columns: 32px minmax(0, 1fr) 32px; }
+.commission-card .commission-logo { display: block; width: 25px; height: 25px; border: 1px solid #111; border-radius: 50%; object-fit: cover; }
+.commission-card .platform-name { text-align: center; }
 .icon-spotify { color: #1ed760; }
 .icon-apple-music { color: #ff6b80; }
 .icon-soundcloud { color: #ff7629; }
@@ -187,6 +197,19 @@ html, body, #root {
   .nav-link { font-size: 9px; }
 }
 
+@media (max-width: 600px) {
+  .commission-page { inset: 110px 10px 102px; padding: 10px 8px; }
+  .commission-heading { margin-bottom: 8px; }
+  .commission-heading h1 { font-size: 26px; }
+  .commission-heading > p:last-child { font-size: 11px; }
+  .commission-terms { grid-template-columns: 1fr; gap: 5px; padding-left: 18px; }
+  .commission-terms li:first-child { grid-row: auto; }
+  .commission-terms li { padding: 6px 8px; line-height: 1.28; }
+  .commission-terms h2 { margin-bottom: 2px; font-size: 11px; }
+  .commission-terms p { font-size: 10px; line-height: 1.28; }
+  .commission-contact { width: calc(100% - 18px); margin-top: 8px; padding: 9px 12px; font-size: 12px; }
+}
+
 
 .cat-runway { position: absolute; z-index: 2; right: 4vw; bottom: 88px; left: 4vw; height: 48px; overflow: hidden; pointer-events: none; }
 .cat-runner { position: absolute; bottom: -10.5px; left: 0; display: block; width: 48px; height: 48px; animation: footer-cat-pace var(--cat-pace, 14s) linear infinite; animation-delay: var(--cat-delay, 0s); }
@@ -198,6 +221,7 @@ html, body, #root {
 @keyframes footer-cat-sprite { from { background-position-x: 0; } to { background-position-x: -336px; } }
 @keyframes footer-cat-face { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
 @media (prefers-reduced-motion: reduce) { .cat-runner, .pixel-cat { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) { .commission-card { animation: none; } }
 
 @media (max-width: 600px) { .cat-runway { right: 10px; bottom: 78px; left: 10px; } }
 
@@ -245,6 +269,41 @@ html, body, #root {
 .play-button { margin-left: auto; }
 .contact-socials { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
 .contact-socials a, .email-link { color: #fff; }
+.commission-page {
+  position: absolute;
+  z-index: 1;
+  inset: 108px 4vw 102px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 18px clamp(16px, 3vw, 40px);
+  background: transparent;
+  color: #fff;
+  text-shadow: 0 1px 5px #000b;
+}
+.commission-page::-webkit-scrollbar { display: none; }
+.commission-heading { max-width: 1040px; margin: 0 auto 16px; }
+.commission-kicker { margin: 0 0 6px; color: #e2baff; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+.commission-heading h1 { margin: 0 0 6px; font-size: clamp(28px, 4vw, 46px); line-height: 1; letter-spacing: -.05em; }
+.commission-heading > p:last-child { margin: 0; color: #ffffffd9; line-height: 1.4; }
+.commission-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 9px; max-width: 1040px; margin: 0 auto; padding: 0; list-style: none; }
+.commission-terms li { padding: 10px 13px; line-height: 1.45; }
+.commission-terms h2 { margin: 0 0 4px; font-size: 14px; }
+.commission-number { display: inline-block; width: 22px; color: #d4a8ff; }
+.commission-terms p { margin: 0; color: #fff; font-size: 12px; }
+.commission-terms strong { color: #fff; }
+.commission-pricing { max-width: 1200px; margin: 24px auto 12px; }
+.commission-pricing > h2 { margin: 0 0 12px; color: #fff; font-size: clamp(20px, 3vw, 30px); }
+.commission-package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.commission-package { min-width: 0; padding: 15px; border: 1px solid #ffffff38; border-radius: 9px; background: #0b0a146e; }
+.commission-package-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 7px 12px; padding-bottom: 11px; border-bottom: 1px solid #ffffff35; }
+.commission-package-top h3 { margin: 0; font-size: 14px; line-height: 1.35; }
+.commission-package-top > strong { color: #e7c4ff; font-size: 18px; white-space: nowrap; }
+.commission-package-block { margin-top: 11px; }
+.commission-package-block h4 { margin: 0 0 5px; color: #d8baff; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; }
+.commission-package-block p { margin: 4px 0 0; color: #fff; font-size: 12px; line-height: 1.45; }
+.commission-package-block strong { color: #fff; }
 @media (max-width: 1200px) {
   .release-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 }
@@ -305,6 +364,21 @@ html, body, #root {
 }
 
 /* Contact mirrors the Home hero, with the social links in the right column. */
+.home-page {
+  position: absolute;
+  z-index: 1;
+  inset: 108px 4vw 102px;
+  padding: clamp(24px, 5vw, 72px) 5vw;
+  color: #171717;
+}
+.home-page .eyebrow { margin: 0 0 56px; color: #242126; font-size: 13px; letter-spacing: .1em; }
+.home-page .availability { display: inline-block; width: 9px; height: 9px; margin-right: 12px; border-radius: 50%; background: #f0789e; }
+.home-page h1 { margin: 0; font-size: clamp(56px, 9vw, 120px); line-height: .88; letter-spacing: -.075em; }
+.home-page .accent { color: #f0789e; }
+.home-page .hero-bottom { display: flex; align-items: center; gap: 22px; margin-top: 28px; }
+.home-page .intro { max-width: 390px; margin: 0; font-size: clamp(16px, 1.8vw, 22px); line-height: 1.45; }
+.hero-index { display: flex; justify-content: space-between; margin-top: 44px; color: #242126; font-size: 10px; letter-spacing: .08em; }
+
 .contact-page {
   position: absolute;
   z-index: 1;
@@ -371,6 +445,12 @@ html, body, #root {
   .contact-panel { right: 12px; width: clamp(180px, 54vw, 350px); }
 }
 @media (max-width: 600px) {
+  .home-page { inset: 110px 10px 102px; padding: 18px 14px; }
+  .home-page .eyebrow { margin-bottom: 30px; font-size: 11px; }
+  .home-page h1 { font-size: clamp(52px, 17vw, 78px); }
+  .home-page .hero-bottom { align-items: flex-start; margin-top: 16px; }
+  .home-page .intro { max-width: 250px; font-size: 14px; }
+  .hero-index { gap: 8px; margin-top: 24px; font-size: 8px; }
   .release-page:not(.sound-projects-page) .release-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sound-project-grid { grid-template-columns: 1fr; }
   .contact-page { inset: 110px 10px 102px; padding: 18px 14px; }
@@ -392,3 +472,35 @@ html, body, #root {
 
 
 
+
+@media (max-width: 600px) {
+  .commission-page { inset: 110px 10px 102px; padding: 10px 8px; }
+  .commission-heading { margin-bottom: 8px; }
+  .commission-heading h1 { font-size: 26px; }
+  .commission-heading > p:last-child { font-size: 11px; }
+  .commission-terms { grid-template-columns: 1fr; gap: 5px; padding: 0; }
+  .commission-terms li:first-child { grid-row: auto; }
+  .commission-terms li { padding: 6px 8px; line-height: 1.28; }
+  .commission-terms h2 { margin-bottom: 2px; font-size: 11px; }
+  .commission-terms p { font-size: 10px; line-height: 1.28; }
+}
+
+@media (max-width: 900px) {
+  .commission-package-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .commission-package:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  .commission-package-grid { grid-template-columns: 1fr; gap: 8px; }
+  .commission-package:last-child { grid-column: auto; }
+  .commission-package { padding: 12px; }
+  .commission-package-top h3 { font-size: 13px; }
+  .commission-package-top > strong { font-size: 16px; }
+}
+
+.commission-heading-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.commission-heading-top .commission-kicker { margin: 0 0 6px; }
+.commission-language { display: inline-flex; flex: 0 0 auto; gap: 3px; padding: 3px; border: 1px solid #ffffff55; border-radius: 7px; background: #090812a8; }
+.commission-language button { min-width: 34px; padding: 5px 8px; border: 0; border-radius: 4px; background: transparent; color: #ffffffc9; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.commission-language button.selected { background: #a56bff; color: #fff; }
+.commission-language button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
